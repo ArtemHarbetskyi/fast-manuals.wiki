@@ -1,7 +1,7 @@
-Інструкція з налаштування wifibroadcast + WireGuard
+Інструкція з налаштування ВіФіброадкаст + WireGuard
 Схема складається з трьох пристроїв:
-1. ПК з доступом до інтернету + Wi-Fi модуль (наземна станція) — роль: base
-2. Міні-ПК з Wi-Fi + Ethernet (повітряна станція) — роль: relay
+1. ПК з доступом до інтернету + ВіФі модуль (наземна станція) — роль: base
+2. Міні-ПК з ВіФі + Ethernet (повітряна станція) — роль: relay
 3. Пристрій підключений через Ethernet до relay — роль: client
 Команди запуску на кожному пристрої:
 --------------------------------------
@@ -12,17 +12,17 @@ $ ./setup.sh relay
 На client (пристрій з Ethernet):
 $ ./setup.sh client
 Інтерфейси:
-- Wi-Fi інтерфейс: wlan0
+- ВіФі інтерфейс: wlan0
 - Ethernet: eth0
 IP-схема:
 - WireGuard тунель: 10.16.0.1 (base), 10.16.0.2 (relay)
 - Ethernet: 192.168.88.1 (relay), 192.168.88.2 (client)
 Протокол: Тільки UDP (TCP заблоковано)
 Особливості:
-- Встановлюються необхідні пакети: wireguard, iptables, wfb-ng
+- Встановлюються необхідні пакети: wireguard, iptables, 
 - Автоматично генеруються ключі WireGuard (при відсутності)
 - Налаштовується NAT та форвардинг на base
-- Використовується wifibroadcast у режимі send/receive для транспорту UDP
+- Використовується ВіФіброадкаст у режимі send/receive для транспорту UDP
 Після виконання скриптів:
 - На client має з'явитись інтернет через тунель WireGuard, який транспортується через- DNS резолвінг доступний (через NAT+dnsmasq або systemd-resolved)
 
@@ -35,7 +35,7 @@ ROLE="$1"  # base | relay | client
 # === Загальні функції ===
 install_deps() {
   sudo apt update
-  sudo apt install -y wireguard wfb-ng iproute2 iptables dnsutils net-tools
+  sudo apt install -y wireguard iproute2 iptables dnsutils net-tools
 }
 
 generate_keys() {
@@ -87,8 +87,8 @@ EOF
   sudo iptables -t nat -A POSTROUTING -o $(ip route get 8.8.8.8 | awk '{print $5}') -j MASQUERADE
   echo 1 | sudo tee /proc/sys/net/ipv4/ip_forward
 
-  echo "[+] Запуск wfb-ng"
-  sudo wfb-ng
+  #echo "[+] Запуск ng"
+  #sudo
 }
 
 # === Повітряна станція (міст) ===
@@ -137,8 +137,8 @@ EOF
   sudo ip addr add 192.168.88.1/24 dev eth0
   sudo ip link set eth0 up
 
-  echo "[+] Запуск wfb-ng"
-  sudo wfb-ng
+  #echo "[+] Запуск ng"
+  #sudo 
 }
 
 # === Клієнт (одержувач інтернету) ===
