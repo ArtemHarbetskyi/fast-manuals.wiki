@@ -1,3 +1,4 @@
+```
 #!/bin/bash
 
 # === Конфігурація ===
@@ -142,3 +143,5 @@ case "$ROLE" in
     echo "[!] Використання: $0 {base|relay|client}"
     ;;
 esac
+
+```
