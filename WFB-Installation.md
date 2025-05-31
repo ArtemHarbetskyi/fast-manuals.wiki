@@ -12,3 +12,4 @@ gstreamer1.0-gl gstreamer1.0-gtk3 gstreamer1.0-qt5 gstreamer1.0-pulseaudio -y
 6. make deb 
 7. cd db_dist && sudo dpkg -i *.deb && sudo dpkg -i *.debb
 8. https://github.com/svpcom/wfb-ng/wiki/Setup-HOWTO
+9. sudo update-initramfs -k all -u
