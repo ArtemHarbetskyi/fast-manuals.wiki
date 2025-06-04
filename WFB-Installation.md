@@ -8,3 +8,19 @@
 7. cd db_dist && sudo dpkg -i *.deb && sudo dpkg -i *.debb
 8. https://github.com/svpcom/wfb-ng/wiki/Setup-HOWTO
 9. sudo update-initramfs -k all -u
+
+
+
+✅ Остаточне стабільне рішення якщо є "Operation not possible due to RF-kill": ручне rfkill unblock all через udev правило
+
+🔧 Крок 1: Створити udev правило 
+sudo nano /etc/udev/rules.d/75-rfkill-unblock.rules
+
+SUBSYSTEM=="rfkill", ACTION=="change", RUN+="/usr/sbin/rfkill unblock all"
+
+🔄 Крок 2: Перезапусти udev 
+sudo udevadm control --reload
+sudo udevadm trigger
+
+🔁 Крок 3: Перезавантаж систему
+sudo reboot
